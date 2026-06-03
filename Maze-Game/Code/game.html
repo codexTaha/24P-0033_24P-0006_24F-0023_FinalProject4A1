@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play — MazeAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">M</div>
+        <span class="brand-name">MazeAI</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Generator</a>
+        <a href="game.html" class="nav-link active">Play Game</a>
+        <a href="analysis.html" class="nav-link">Analysis</a>
+      </nav>
+      <div class="header-chip">Parts 2–5 — Game</div>
+    </div>
+  </header>
+
+  <div class="game-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar sidebar-left">
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Setup</div>
+        <div class="form-field">
+          <label class="form-label">Maze Algorithm</label>
+          <select id="mazeAlgo" class="form-select">
+            <option value="dfs">DFS (Recommended)</option>
+            <option value="bfs">BFS</option>
+            <option value="prims">Prim's</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Grid Size — <span id="gameSizeVal">21</span></label>
+          <input type="range" id="gameSizeSlider" min="11" max="31" step="2" value="21" class="range-slider">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Monster Speed</label>
+          <select id="monsterSpeed" class="form-select">
+            <option value="2">Every 2 turns (Easy)</option>
+            <option value="1" selected>Every turn (Hard)</option>
+          </select>
+        </div>
+        <button class="btn-fill w-full" id="newGameBtn">New Game</button>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Legend</div>
+        <div class="legend-list">
+          <div class="legend-row"><div class="legend-dot" style="background:#2563eb"></div><span>Human (You)</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#16a34a"></div><span>AI Player</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#dc2626"></div><span>Monster</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#ca8a04"></div><span>Coin</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#7c3aed"></div><span>Exit (locked)</span></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#ea580c"></div><span>Exit (open)</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Controls</div>
+        <div class="key-hint-block">
+          <div class="key-row-center">
+            <kbd>W</kbd>
+          </div>
+          <div class="key-row-center">
+            <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+          </div>
+          <p class="key-caption">or Arrow Keys to move</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Game -->
+    <div class="game-center">
+      <div class="scoreboard">
+        <div class="score-block">
+          <div class="score-avatar human-avatar">H</div>
+          <div>
+            <div class="score-name">You</div>
+            <div class="score-coins" id="humanScore">0</div>
+          </div>
+        </div>
+        <div class="turn-block">
+          <div class="turn-num" id="turnNum">0</div>
+          <div class="turn-word">Turn</div>
+        </div>
+        <div class="score-block score-block-right">
+          <div>
+            <div class="score-name right">AI</div>
+            <div class="score-coins right" id="aiScore">0</div>
+          </div>
+          <div class="score-avatar ai-avatar">A</div>
+        </div>
+      </div>
+
+      <div class="exit-status-bar" id="exitStatusBar">
+        <span class="exit-lock-icon">🔒</span>
+        <span>Exit unlocks in <strong id="exitCountdown">15</strong> turns</span>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+          <div class="overlay-panel">
+            <div class="overlay-emoji" id="overlayEmoji">🎮</div>
+            <div class="overlay-title" id="overlayTitle">Ready to Play?</div>
+            <div class="overlay-sub" id="overlaySub">Configure settings and start a new game</div>
+            <button class="btn-fill" id="overlayBtn" style="margin-top:1.25rem">New Game</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-log" id="gameLog">
+        <div class="log-line system">Waiting for game to start…</div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar sidebar-right">
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">AI Decision (Minimax)</div>
+        <div class="info-grid">
+          <div class="info-row"><span>Search depth</span><strong id="mmDepth">5</strong></div>
+          <div class="info-row"><span>Nodes evaluated</span><strong id="mmNodes">—</strong></div>
+          <div class="info-row"><span>Pruned branches</span><strong id="mmPruned">—</strong></div>
+          <div class="info-row"><span>Best move</span><strong id="mmBestMove">—</strong></div>
+          <div class="info-row"><span>Eval score</span><strong id="mmScore">—</strong></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Monster Agent (A*)</div>
+        <div class="info-grid">
+          <div class="info-row"><span>Targeting</span><strong id="monsterTarget">—</strong></div>
+          <div class="info-row"><span>Path length</span><strong id="monsterPath">—</strong></div>
+          <div class="info-row"><span>Distance</span><strong id="monsterDist">—</strong></div>
+          <div class="info-row"><span>Heuristic</span><strong>Manhattan</strong></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Coin Placement (CSP)</div>
+        <div class="info-grid">
+          <div class="info-row"><span>Total coins</span><strong id="totalCoins">—</strong></div>
+          <div class="info-row"><span>Remaining</span><strong id="remainCoins">—</strong></div>
+          <div class="info-row"><span>Min spacing</span><strong>3 cells</strong></div>
+          <div class="info-row"><span>Constraint</span><strong>Spread</strong></div>
+        </div>
+        <div class="coin-bar-wrap">
+          <div class="coin-bar-fill" id="coinBarFill" style="width:100%"></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <script src="js/maze.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/csp.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

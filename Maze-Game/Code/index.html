@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MazeAI — Intelligent Multi-Agent Maze Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">M</div>
+        <span class="brand-name">MazeAI</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">Generator</a>
+        <a href="game.html" class="nav-link">Play Game</a>
+        <a href="analysis.html" class="nav-link">Analysis</a>
+      </nav>
+      <div class="header-chip">Part 1 — Generation</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Intelligent Multi-Agent Maze Game</div>
+        <h1 class="hero-title">Maze <em>Generation</em></h1>
+        <p class="hero-body">Three search-based algorithms — DFS, BFS, and Prim's — carve perfect mazes from a grid of walls. Compare their structure, dead-end density, and branching behaviour.</p>
+        <div class="hero-actions">
+          <button class="btn-fill" id="generateBtn">Generate Mazes</button>
+          <button class="btn-outline" id="animateBtn">
+            <span id="animBtnLabel">▶ Animate</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-canvas-wrap">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero-canvas-label">DFS preview</div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-strip">
+      <div class="controls-inner">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Algorithm</span>
+          <div class="pill-group" id="algoGroup">
+            <button class="pill active" data-algo="all">All 3</button>
+            <button class="pill" data-algo="dfs">DFS</button>
+            <button class="pill" data-algo="bfs">BFS</button>
+            <button class="pill" data-algo="prims">Prim's</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Grid Size — <strong id="sizeLabel">21×21</strong></span>
+          <input type="range" id="sizeSlider" min="11" max="41" step="2" value="21" class="range-slider">
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Maze Panels -->
+    <section class="maze-grid-section" id="mazeSection"></section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+      <div class="section-header">
+        <h2 class="section-title">Algorithm Analysis</h2>
+        <p class="section-sub">Structural metrics for the current generation run</p>
+      </div>
+      <div class="kpi-row" id="kpiRow"></div>
+      <div class="table-wrap">
+        <table class="data-table" id="compareTable">
+          <thead>
+            <tr>
+              <th>Algorithm</th><th>Dead Ends</th><th>Branch Factor</th>
+              <th>Longest Path</th><th>Path Cells</th><th>Gen Time</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recommendation -->
+    <section class="rec-section">
+      <div class="rec-card">
+        <div class="rec-left">
+          <span class="rec-badge">Recommended</span>
+          <h3 class="rec-title">DFS — Recursive Backtracking</h3>
+          <p class="rec-body">DFS carves long winding corridors with abundant dead ends — producing the highest challenge for human players and the richest search space for AI opponents. BFS creates flatter, more open structures; Prim's balances branching. For a competitive adversarial maze game, DFS maximises exploration depth and navigational decision-making.</p>
+          <div class="tag-row">
+            <span class="tag">Long corridors</span>
+            <span class="tag">High dead-end count</span>
+            <span class="tag">Classic maze feel</span>
+            <span class="tag">Best for gameplay</span>
+          </div>
+        </div>
+        <div class="rec-right">
+          <div class="algo-comparison">
+            <div class="algo-bar-row">
+              <span>DFS</span>
+              <div class="algo-bar"><div class="algo-bar-fill dfs" style="width:88%"></div></div>
+              <span class="algo-bar-val">High</span>
+            </div>
+            <div class="algo-bar-row">
+              <span>BFS</span>
+              <div class="algo-bar"><div class="algo-bar-fill bfs" style="width:42%"></div></div>
+              <span class="algo-bar-val">Low</span>
+            </div>
+            <div class="algo-bar-row">
+              <span>Prim's</span>
+              <div class="algo-bar"><div class="algo-bar-fill prims" style="width:62%"></div></div>
+              <span class="algo-bar-val">Mid</span>
+            </div>
+            <p class="bar-caption">Dead-end density score</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>FAST-NUCES · AI Lab · Maze Project</span>
+    <div class="footer-nav">
+      <a href="game.html">Play →</a>
+      <a href="analysis.html">Analysis →</a>
+    </div>
+  </footer>
+
+  <script src="js/maze.js"></script>
+  <script src="js/generator-page.js"></script>
+</body>
+</html>
